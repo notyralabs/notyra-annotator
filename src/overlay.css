@@ -1,0 +1,168 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: ページのスタイルに上書きされないようにする */
+/* ページの上に重ねる部品。閉じた Shadow DOM の中だけに適用される */
+:host {
+  position: fixed !important;
+  inset: calc(var(--top, 0) * 1px) calc(var(--right, 0) * 1px) 0 0 !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  pointer-events: none !important;
+  color-scheme: light dark;
+}
+
+@media print {
+  :host {
+    display: none !important;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #0969da;
+  outline-offset: 1px;
+}
+
+#adder {
+  position: absolute;
+  top: calc(var(--y, 0) * 1px);
+  left: calc(var(--x, 0) * 1px);
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 4px;
+  font:
+    13px / 1.4 system-ui,
+    sans-serif;
+  color: light-dark(#1f2328, #f0f6fc);
+  pointer-events: auto;
+  user-select: none;
+  background: light-dark(#fff, #212830);
+  border: 1px solid light-dark(#d0d7de, #3d444d);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+#message {
+  max-width: 320px;
+  padding: 4px 8px;
+  white-space: pre-line;
+}
+
+.command {
+  display: grid;
+  justify-items: center;
+  min-width: 56px;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.command:hover {
+  background: light-dark(#eaeef2, #2f3742);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  background: currentcolor;
+}
+
+.icon.note {
+  clip-path: path(
+    evenodd,
+    "M3 2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4.500l-2.500 3l-2.500-3H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM5 5.500h10v1.500H5zM5 9.500h7v1.500H5z"
+  );
+}
+
+.icon.highlight {
+  clip-path: path(
+    "M12.500 1.500l6 6l-7.500 7.500h-3l-3-3v-3zM4 13l3 3l-1.500 1.500H1.500z"
+  );
+}
+
+#colors {
+  display: flex;
+  gap: 2px;
+  padding: 0 6px;
+  border-left: 1px solid light-dark(#d0d7de, #3d444d);
+}
+
+.color {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.color:hover {
+  background: light-dark(#eaeef2, #2f3742);
+}
+
+.color::before {
+  width: 16px;
+  height: 16px;
+  content: "";
+  background: var(--color);
+  border-radius: 50%;
+}
+
+.color[aria-pressed="true"]::before {
+  outline: 2px solid light-dark(#59636e, #9198a1);
+  outline-offset: 1px;
+}
+
+[data-color="yellow"] {
+  --color: #ffd400;
+}
+
+[data-color="green"] {
+  --color: #4ac26b;
+}
+
+[data-color="blue"] {
+  --color: #54aeff;
+}
+
+[data-color="pink"] {
+  --color: #ff80c8;
+}
+
+[data-color="purple"] {
+  --color: #b87fff;
+}
+
+.mark {
+  position: absolute;
+  top: calc(var(--y, 0) * 1px - 10px);
+  right: 0;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 20px;
+  padding: 0 6px;
+  font:
+    600 11px / 18px system-ui,
+    sans-serif;
+  color: light-dark(#1f2328, #f0f6fc);
+  text-align: center;
+  pointer-events: auto;
+  user-select: none;
+  background: light-dark(#fff, #212830);
+  border: 1px solid light-dark(#d0d7de, #3d444d);
+  border-right: 0;
+  border-left: 4px solid var(--color);
+  border-radius: 6px 0 0 6px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+.mark:hover {
+  min-width: 34px;
+}

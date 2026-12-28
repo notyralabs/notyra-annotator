@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "types": ["chrome", "node"],
+    "resolveJsonModule": true
+  },
+  "include": [
+    ".",
+    "../vite.config.ts",
+    "../vitest.config.ts",
+    "../src/styles.d.ts"
+  ]
+}

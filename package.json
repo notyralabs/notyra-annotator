@@ -1,0 +1,32 @@
+{
+  "name": "notyra-annotator",
+  "private": true,
+  "description": "Browser extension that saves notes on web pages and PDFs to Notyra",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yuma Shintani",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notyralabs/notyra-annotator.git"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "vite build && vite build --mode content",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "approx-string-match": "^2.0.3",
+    "fast-check": "^5.0.1",
+    "jsdom": "^31.3.0",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

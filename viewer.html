@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notyra Annotator</title>
+    <link href="./pdfjs/web/pdf_viewer.css" rel="stylesheet" vite-ignore />
+    <link href="/content.css" rel="stylesheet" />
+    <link href="./src/viewer.css" rel="stylesheet" />
+    <script src="./src/viewer.ts" type="module"></script>
+  </head>
+  <body>
+    <header id="toolbar">
+      <span id="title"></span>
+      <div class="group">
+        <input autocomplete="off" id="page" inputmode="numeric" />
+        <span id="pages"></span>
+      </div>
+      <div class="group">
+        <button id="zoom-out" type="button">−</button>
+        <span id="scale"></span>
+        <button id="zoom-in" type="button">+</button>
+        <button id="fit" type="button"></button>
+      </div>
+      <div class="group end">
+        <button id="find" type="button"></button>
+        <button id="notes" type="button"></button>
+        <button id="native" type="button"></button>
+      </div>
+    </header>
+    <div hidden id="find-bar" role="search">
+      <input autocomplete="off" id="query" type="search" />
+      <span id="matches" role="status"></span>
+      <button id="previous" type="button">▲</button>
+      <button id="next" type="button">▼</button>
+      <button id="close" type="button">✕</button>
+    </div>
+    <p hidden id="notice" role="status"></p>
+    <main>
+      <div id="container" tabindex="0">
+        <div class="pdfViewer" id="viewer"></div>
+      </div>
+    </main>
+  </body>
+</html>

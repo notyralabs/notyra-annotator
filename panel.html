@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notyra Annotator</title>
+    <link href="./src/panel.css" rel="stylesheet" />
+    <script src="./src/panel.ts" type="module"></script>
+  </head>
+  <body>
+    <section id="notice" role="status">
+      <p id="status"></p>
+      <p hidden id="help"></p>
+      <button id="retry" type="button"></button>
+    </section>
+    <p id="page"></p>
+    <p id="hint"></p>
+    <section hidden class="card" id="composer">
+      <p id="composer-source" class="source"></p>
+      <blockquote id="quote"></blockquote>
+      <textarea id="note" rows="5"></textarea>
+      <div class="actions">
+        <button class="primary" id="save" type="button"></button>
+        <button id="cancel" type="button"></button>
+        <div id="composer-colors" class="colors"></div>
+      </div>
+    </section>
+    <section hidden id="drafts">
+      <h2 id="drafts-title"></h2>
+      <p id="drafts-help"></p>
+      <button class="primary" id="save-drafts" type="button"></button>
+      <ul id="draft-list"></ul>
+    </section>
+    <section hidden id="notes">
+      <h2 id="notes-title"></h2>
+      <p hidden id="unreadable"></p>
+      <ul id="note-list"></ul>
+    </section>
+    <label hidden id="auto-row">
+      <input id="auto" type="checkbox" />
+      <span id="auto-label"></span>
+    </label>
+    <label id="pdf-row">
+      <input id="pdf" type="checkbox" />
+      <span id="pdf-label"></span>
+    </label>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+/* 色は src/overlay.css の印と揃える。文字の色はページのまま */
+::highlight(notyra-annotator-yellow) {
+  background-color: rgb(255 212 0 / 45%);
+}
+
+::highlight(notyra-annotator-green) {
+  background-color: rgb(74 194 107 / 42%);
+}
+
+::highlight(notyra-annotator-blue) {
+  background-color: rgb(84 174 255 / 42%);
+}
+
+::highlight(notyra-annotator-pink) {
+  background-color: rgb(255 128 200 / 45%);
+}
+
+::highlight(notyra-annotator-purple) {
+  background-color: rgb(184 127 255 / 42%);
+}
+
+/* 選んだメモは、色を変えずに下線で強調する */
+::highlight(notyra-annotator-focus) {
+  text-decoration: underline 3px #ff8c00;
+}

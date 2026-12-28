@@ -1,0 +1,259 @@
+{
+  "name": {
+    "message": "Notyra Annotator"
+  },
+  "description": {
+    "message": "Save notes on web pages and PDFs as Markdown to Notyra on this PC."
+  },
+  "retry": {
+    "message": "Check again"
+  },
+  "status_connected": {
+    "message": "Connected to Notyra $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "help_connected": {
+    "message": ""
+  },
+  "status_noFolder": {
+    "message": "No folder is set for notes"
+  },
+  "help_noFolder": {
+    "message": "In Notyra, open Settings → Browser integration and choose where to save notes."
+  },
+  "status_notRunning": {
+    "message": "Notyra is not running"
+  },
+  "help_notRunning": {
+    "message": "Start Notyra and check that Settings → Browser integration is on."
+  },
+  "status_notRegistered": {
+    "message": "Not linked to Notyra"
+  },
+  "help_notRegistered": {
+    "message": "In Notyra, turn on Settings → Browser integration."
+  },
+  "status_forbidden": {
+    "message": "Notyra refused the connection"
+  },
+  "help_forbidden": {
+    "message": "This extension does not match your Notyra. Update both to the latest version."
+  },
+  "status_untrustedPeer": {
+    "message": "Could not verify that this is your Notyra"
+  },
+  "help_untrustedPeer": {
+    "message": "Restart Notyra. If you have more than one copy, run only the one you use."
+  },
+  "status_timeout": {
+    "message": "Notyra did not respond"
+  },
+  "help_timeout": {
+    "message": "Restart Notyra and check again."
+  },
+  "status_unsupportedVersion": {
+    "message": "Versions do not match"
+  },
+  "help_unsupportedVersion": {
+    "message": "Update the extension and Notyra to the latest version."
+  },
+  "status_internal": {
+    "message": "Could not communicate with Notyra"
+  },
+  "help_internal": {
+    "message": "Restart Notyra and check again."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "discard": {
+    "message": "Discard"
+  },
+  "confirmDelete": {
+    "message": "Delete note"
+  },
+  "note": {
+    "message": "Note (Markdown supported)"
+  },
+  "hint_select": {
+    "message": "Drag over text on the page to show the Annotate and Highlight buttons."
+  },
+  "hint_tooLong": {
+    "message": "The selection is too long. Select up to 8,000 characters."
+  },
+  "hint_inactive": {
+    "message": "Click the Notyra Annotator icon in the toolbar to use it on this page. It does not work on browser settings pages or extension stores."
+  },
+  "missing": {
+    "message": "Location not found (the page may have changed)"
+  },
+  "autoDisplay": {
+    "message": "Show automatically on this site from now on"
+  },
+  "saveDrafts": {
+    "message": "Save to Notyra"
+  },
+  "draftsHelp": {
+    "message": "These are lost when you quit the browser. Start Notyra, then save them."
+  },
+  "drafts": {
+    "message": "Unsaved notes: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notes": {
+    "message": "Notes on this page: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadable": {
+    "message": "$COUNT$ notes could not be read. Check them in Notyra.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "status_notFound": {
+    "message": "This note was deleted in Notyra"
+  },
+  "help_notFound": {
+    "message": "Copy anything you need before you stop editing."
+  },
+  "status_conflict": {
+    "message": "This note was changed in Notyra"
+  },
+  "help_conflict": {
+    "message": "Check the current content. Saving again replaces it with your text."
+  },
+  "status_saveFailed": {
+    "message": "Could not save"
+  },
+  "help_saveFailed": {
+    "message": "Check the notes folder and the free disk space."
+  },
+  "adder_note": {
+    "message": "Annotate"
+  },
+  "adder_highlight": {
+    "message": "Highlight"
+  },
+  "highlightIn": {
+    "message": "Highlight in $COLOR$",
+    "placeholders": {
+      "color": {
+        "content": "$1"
+      }
+    }
+  },
+  "marks": {
+    "message": "Notes: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "color_yellow": {
+    "message": "yellow"
+  },
+  "color_green": {
+    "message": "green"
+  },
+  "color_blue": {
+    "message": "blue"
+  },
+  "color_pink": {
+    "message": "pink"
+  },
+  "color_purple": {
+    "message": "purple"
+  },
+  "color": {
+    "message": "Change color"
+  },
+  "jump": {
+    "message": "Go to this place on the page"
+  },
+  "resume": {
+    "message": "Continue writing"
+  },
+  "justNow": {
+    "message": "Just now"
+  },
+  "keptAsDraft": {
+    "message": "It was kept under \"Unsaved notes\" in the side panel."
+  },
+  "hint_onePage": {
+    "message": "A selection cannot span more than one page. Select the text on each page separately."
+  },
+  "pdfViewer": {
+    "message": "Open PDFs with Notyra Annotator so you can add notes"
+  },
+  "pdf_loading": {
+    "message": "Loading the PDF…"
+  },
+  "pdf_noText": {
+    "message": "This PDF contains no text, so nothing can be selected."
+  },
+  "pdf_print": {
+    "message": "To print, choose “Open in the standard viewer”."
+  },
+  "pdf_page": {
+    "message": "Page number"
+  },
+  "pdf_zoomIn": {
+    "message": "Zoom in"
+  },
+  "pdf_zoomOut": {
+    "message": "Zoom out"
+  },
+  "pdf_fit": {
+    "message": "Fit width"
+  },
+  "pdf_find": {
+    "message": "Find"
+  },
+  "pdf_previous": {
+    "message": "Previous match"
+  },
+  "pdf_next": {
+    "message": "Next match"
+  },
+  "pdf_close": {
+    "message": "Close find"
+  },
+  "pdf_notes": {
+    "message": "Notes"
+  },
+  "pdf_native": {
+    "message": "Open in the standard viewer"
+  },
+  "pdf_count": {
+    "message": "Notes on this PDF: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

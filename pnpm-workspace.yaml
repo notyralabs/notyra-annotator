@@ -1,0 +1,6 @@
+packages:
+  - '.'
+
+overrides:
+  # pdfjs-dist が Node.js で描画するときだけ使うネイティブの部品。拡張機能には要らない
+  '@napi-rs/canvas': '-'

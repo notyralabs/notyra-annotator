@@ -1,0 +1,105 @@
+{
+  "extensionId": "himfmmgehmghadjelealmobebbhnmgbb",
+  "hostName": "net.y_shin.notyra.annotator",
+  "maxNote": 20000,
+  "maxQuote": 8000,
+  "colors": ["yellow", "green", "blue", "pink", "purple"],
+  "requests": [
+    {
+      "v": 1,
+      "id": 1,
+      "op": "status"
+    },
+    {
+      "v": 1,
+      "id": 2,
+      "op": "create",
+      "params": {
+        "id": "123e4567-e89b-42d3-a456-426614174000",
+        "source": {
+          "url": "https://example.com/article"
+        },
+        "title": "Article",
+        "selector": {
+          "quote": "quoted text",
+          "prefix": "before ",
+          "suffix": " after",
+          "start": 7,
+          "end": 18
+        },
+        "color": "green",
+        "note": "memo"
+      }
+    },
+    {
+      "v": 1,
+      "id": 3,
+      "op": "list",
+      "params": {
+        "source": {
+          "url": "https://example.com/article"
+        },
+        "offset": 0
+      }
+    },
+    {
+      "v": 1,
+      "id": 4,
+      "op": "update",
+      "params": {
+        "source": {
+          "url": "https://example.com/article"
+        },
+        "id": "123e4567-e89b-42d3-a456-426614174000",
+        "baseNote": "memo",
+        "note": "edited",
+        "color": "pink"
+      }
+    },
+    {
+      "v": 1,
+      "id": 5,
+      "op": "delete",
+      "params": {
+        "source": {
+          "url": "https://example.com/article"
+        },
+        "id": "123e4567-e89b-42d3-a456-426614174000"
+      }
+    },
+    {
+      "v": 1,
+      "id": 6,
+      "op": "create",
+      "params": {
+        "id": "123e4567-e89b-42d3-a456-426614174001",
+        "source": {
+          "url": "https://example.com/paper.pdf",
+          "pdf": "0123456789abcdef0123456789abcdef"
+        },
+        "title": "Paper",
+        "selector": {
+          "quote": "quoted text",
+          "prefix": "",
+          "suffix": " after",
+          "start": 0,
+          "end": 11,
+          "page": 3
+        },
+        "color": "yellow",
+        "note": ""
+      }
+    },
+    {
+      "v": 1,
+      "id": 7,
+      "op": "list",
+      "params": {
+        "source": {
+          "pdf": "0123456789abcdef0123456789abcdef"
+        },
+        "offset": 0
+      }
+    }
+  ]
+}

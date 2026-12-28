@@ -1,0 +1,259 @@
+{
+  "name": {
+    "message": "Notyra Annotator"
+  },
+  "description": {
+    "message": "Web ページと PDF に付けたメモを、この PC の Notyra に Markdown で保存します。"
+  },
+  "retry": {
+    "message": "もう一度確認"
+  },
+  "status_connected": {
+    "message": "Notyra $VERSION$ に接続しました",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "help_connected": {
+    "message": ""
+  },
+  "status_noFolder": {
+    "message": "保存先が設定されていません"
+  },
+  "help_noFolder": {
+    "message": "Notyra の「設定 → ブラウザー連携」で、メモの保存先を選んでください。"
+  },
+  "status_notRunning": {
+    "message": "Notyra が起動していません"
+  },
+  "help_notRunning": {
+    "message": "Notyra を起動し、「設定 → ブラウザー連携」が有効になっているか確認してください。"
+  },
+  "status_notRegistered": {
+    "message": "Notyra と連携していません"
+  },
+  "help_notRegistered": {
+    "message": "Notyra の「設定 → ブラウザー連携」を有効にしてください。"
+  },
+  "status_forbidden": {
+    "message": "Notyra に接続を拒否されました"
+  },
+  "help_forbidden": {
+    "message": "拡張機能と Notyra の組み合わせが正しくありません。両方を最新版にしてください。"
+  },
+  "status_untrustedPeer": {
+    "message": "接続先が正しい Notyra か確認できません"
+  },
+  "help_untrustedPeer": {
+    "message": "Notyra を再起動してください。複数の Notyra がある場合は、使うものだけを起動してください。"
+  },
+  "status_timeout": {
+    "message": "Notyra から応答がありません"
+  },
+  "help_timeout": {
+    "message": "Notyra を再起動してから、もう一度確認してください。"
+  },
+  "status_unsupportedVersion": {
+    "message": "バージョンが合いません"
+  },
+  "help_unsupportedVersion": {
+    "message": "拡張機能と Notyra を最新版にしてください。"
+  },
+  "status_internal": {
+    "message": "Notyra と通信できませんでした"
+  },
+  "help_internal": {
+    "message": "Notyra を再起動してから、もう一度確認してください。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "edit": {
+    "message": "編集"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "discard": {
+    "message": "破棄"
+  },
+  "confirmDelete": {
+    "message": "削除する"
+  },
+  "note": {
+    "message": "メモ（Markdown で書けます）"
+  },
+  "hint_select": {
+    "message": "ページの文章をドラッグすると、「メモ」と「ハイライト」のボタンが表示されます。"
+  },
+  "hint_tooLong": {
+    "message": "選択した文章が長すぎます。8,000 文字以内にしてください。"
+  },
+  "hint_inactive": {
+    "message": "ツールバーの Notyra Annotator のアイコンを押すと、このページで使えます。ブラウザーの設定画面や拡張機能のストアでは使えません。"
+  },
+  "missing": {
+    "message": "位置が見つかりません（ページの内容が変わった可能性があります）"
+  },
+  "autoDisplay": {
+    "message": "このサイトでは次回から自動で表示する"
+  },
+  "saveDrafts": {
+    "message": "Notyra に保存"
+  },
+  "draftsHelp": {
+    "message": "ブラウザーを終了すると消えます。Notyra を起動してから保存してください。"
+  },
+  "drafts": {
+    "message": "保存していないメモ $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "notes": {
+    "message": "このページのメモ $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadable": {
+    "message": "読み取れなかったメモが $COUNT$ 件あります。Notyra で確認してください。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "status_notFound": {
+    "message": "このメモは Notyra で削除されています"
+  },
+  "help_notFound": {
+    "message": "必要な内容は、コピーしてから編集を終えてください。"
+  },
+  "status_conflict": {
+    "message": "このメモは Notyra で変更されています"
+  },
+  "help_conflict": {
+    "message": "現在の内容を確認してください。もう一度保存すると、入力した内容で置き換えます。"
+  },
+  "status_saveFailed": {
+    "message": "保存できませんでした"
+  },
+  "help_saveFailed": {
+    "message": "保存先のフォルダーと、ディスクの空き容量を確認してください。"
+  },
+  "adder_note": {
+    "message": "メモ"
+  },
+  "adder_highlight": {
+    "message": "ハイライト"
+  },
+  "highlightIn": {
+    "message": "$COLOR$でハイライト",
+    "placeholders": {
+      "color": {
+        "content": "$1"
+      }
+    }
+  },
+  "marks": {
+    "message": "メモ $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "color_yellow": {
+    "message": "黄"
+  },
+  "color_green": {
+    "message": "緑"
+  },
+  "color_blue": {
+    "message": "青"
+  },
+  "color_pink": {
+    "message": "ピンク"
+  },
+  "color_purple": {
+    "message": "紫"
+  },
+  "color": {
+    "message": "色を変える"
+  },
+  "jump": {
+    "message": "ページのこの場所へ移動"
+  },
+  "resume": {
+    "message": "続きを書く"
+  },
+  "justNow": {
+    "message": "たった今"
+  },
+  "keptAsDraft": {
+    "message": "サイドパネルの「保存していないメモ」に残しました。"
+  },
+  "hint_onePage": {
+    "message": "複数のページにまたがる文章は選べません。ページごとに選択してください。"
+  },
+  "pdfViewer": {
+    "message": "PDF を Notyra Annotator で開く（文章にメモを付けられます）"
+  },
+  "pdf_loading": {
+    "message": "PDF を読み込んでいます…"
+  },
+  "pdf_noText": {
+    "message": "この PDF には文字の情報がないため、文章を選択できません。"
+  },
+  "pdf_print": {
+    "message": "印刷するときは「標準のビューアで開く」を押してください。"
+  },
+  "pdf_page": {
+    "message": "ページ番号"
+  },
+  "pdf_zoomIn": {
+    "message": "拡大"
+  },
+  "pdf_zoomOut": {
+    "message": "縮小"
+  },
+  "pdf_fit": {
+    "message": "幅に合わせる"
+  },
+  "pdf_find": {
+    "message": "検索"
+  },
+  "pdf_previous": {
+    "message": "前を検索"
+  },
+  "pdf_next": {
+    "message": "次を検索"
+  },
+  "pdf_close": {
+    "message": "検索を閉じる"
+  },
+  "pdf_notes": {
+    "message": "メモ一覧"
+  },
+  "pdf_native": {
+    "message": "標準のビューアで開く"
+  },
+  "pdf_count": {
+    "message": "この PDF のメモ $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}
