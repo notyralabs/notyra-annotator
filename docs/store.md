@@ -10,7 +10,7 @@ Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID
 
 1. `pnpm run package` で `package/notyra-annotator-<version>.zip` を作る。手動インストール版の ID を固定する `key` は、この ZIP には含まれない。
 2. Chrome のデベロッパーダッシュボードで、ZIP を下書きとしてアップロードする。
-3. 下の ID に対応した Notyra を公開し、「審査担当者向けの手順」のバージョンを書き換える。
+3. 下の ID に対応した Notyra（4.2.0 以降）を公開する。
 4. ストアの画面の入力を終え、審査に出す。
 5. Edge アドオンの ID が決まったら、Notyra 本体の `ALLOWED_EXTENSION_IDS` に追加して公開する。
 
@@ -152,13 +152,13 @@ PC 内だけで処理するデータも申告の対象になる（[FAQ の 3](ht
 
 ## 審査担当者向けの手順
 
-Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。`<VERSION>` は、ストア版の ID に対応した Notyra のバージョンに置き換える。
+Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。4.2.0 は、ストア版の ID に対応した最初の Notyra。
 
 ```text
-This extension saves notes to Notyra, a free and open-source desktop app for Windows. Please test on Windows with Notyra <VERSION> or later. No account is needed.
+This extension saves notes to Notyra, a free and open-source desktop app for Windows. Please test on Windows with Notyra 4.2.0 or later. No account is needed.
 
 Set up Notyra
-1. Download Notyra_<VERSION>_x64-setup.exe from https://github.com/notyralabs/notyra/releases and install it.
+1. Download Notyra_4.2.0_x64-setup.exe from https://github.com/notyralabs/notyra/releases and install it.
 2. Start Notyra and choose any folder when asked for a root folder.
 3. Open Settings > Browser integration, turn it on, and choose a folder under "Where notes are saved".
 
@@ -177,4 +177,14 @@ Without Notyra
 11. Quit Notyra and try to save a note. The side panel says that Notyra is not running and keeps the note as a draft.
 
 The extension makes no network requests of its own. It communicates only with Notyra on the same PC through native messaging.
+```
+
+文字数の制限で入らないときは、次の短い版（500 文字以内）を使う。
+
+```text
+Needs Windows and Notyra 4.2.0+ (free, no account): https://github.com/notyralabs/notyra/releases
+1. Start Notyra and choose any folder. Turn on Settings > Browser integration and choose a folder for notes.
+2. Open an article, press the extension's icon, then "Agree and start".
+3. Select text, press "Annotate", type a note and save. A Markdown file appears in that folder.
+4. Open a PDF with text. It opens in the extension's viewer and works the same way.
 ```
