@@ -1,8 +1,8 @@
 # Notyra Annotator
 
-A Chrome / Edge extension that lets you highlight and annotate web pages and PDFs, and saves the notes to [Notyra](https://github.com/yuma-shin/Notyra) as Markdown.
+A Chrome / Edge extension that lets you highlight and annotate web pages and PDFs, and saves the notes to [Notyra](https://github.com/notyralabs/notyra) as Markdown.
 
-Web ページと PDF にハイライトやメモを付け、[Notyra](https://github.com/yuma-shin/Notyra) に Markdown で保存する Chrome / Edge 拡張機能です。
+Web ページと PDF にハイライトやメモを付け、[Notyra](https://github.com/notyralabs/notyra) に Markdown で保存する Chrome / Edge 拡張機能です。
 
 > In development. It is not on the extension stores yet, and it needs a Notyra version with **Settings → Browser integration**, which has not been released yet.
 >

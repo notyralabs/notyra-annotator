@@ -1,6 +1,6 @@
 # Notyra Annotator（拡張機能）の設計
 
-Web ページと PDF に付けたメモを、[Notyra](https://github.com/yuma-shin/Notyra) に Markdown で保存するブラウザー拡張機能。保存形式、Notyra との接続の仕組み、エクスポートとインポートは Notyra 本体のリポジトリで管理する。
+Web ページと PDF に付けたメモを、[Notyra](https://github.com/notyralabs/notyra) に Markdown で保存するブラウザー拡張機能。保存形式、Notyra との接続の仕組み、エクスポートとインポートは Notyra 本体のリポジトリで管理する。
 
 ## 原則
 
