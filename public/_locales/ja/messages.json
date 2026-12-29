@@ -255,5 +255,38 @@
         "content": "$1"
       }
     }
+  },
+  "status_noConsent": {
+    "message": "データの扱いに同意していません"
+  },
+  "help_noConsent": {
+    "message": "拡張機能のアイコンを押し、サイドパネルの説明を確認してください。"
+  },
+  "consent_title": {
+    "message": "はじめる前に"
+  },
+  "consent_lead": {
+    "message": "メモを探して保存するために、次の情報を、この PC の Notyra に渡します。"
+  },
+  "consent_page": {
+    "message": "アイコンを押したページと、自動表示を許可したサイトで開くページのアドレス"
+  },
+  "consent_pdf": {
+    "message": "この拡張機能のビューアで開く PDF のアドレスと識別子（PC 内の PDF では識別子だけ）"
+  },
+  "consent_note": {
+    "message": "保存するときは、ページの題名（PC 内の PDF ではファイル名）、選択した文章とその前後、メモ"
+  },
+  "consent_promise": {
+    "message": "開発者やほかのサーバーには送信しません。広告や利用状況の分析もありません。"
+  },
+  "consent_viewer": {
+    "message": "同意すると、次に開く PDF から、この拡張機能のビューアで表示します。サイドパネルでいつでもオフにできます。"
+  },
+  "consent_agree": {
+    "message": "同意して始める"
+  },
+  "consent_decline": {
+    "message": "同意しない場合は、このまま閉じてください。何も渡しません。"
   }
 }

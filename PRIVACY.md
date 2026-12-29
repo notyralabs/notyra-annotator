@@ -13,6 +13,10 @@ This policy covers the browser extension **Notyra Annotator** for Chrome and Mic
 - The extension passes data only to Notyra on the same PC. It never sends anything to the developer or to any other server.
 - There are no accounts, analytics, advertising or tracking.
 
+### Your consent
+
+The first time you use the extension, its side panel explains what is passed to Notyra. Until you press **Agree and start**, the extension passes nothing to Notyra and PDFs open in the browser's own viewer.
+
 ### What the extension handles, and why
 
 | Data | When | Why |
@@ -31,7 +35,7 @@ On a site where you allowed automatic display, the extension asks Notyra whether
 
 - **Notes:** Notyra saves them as Markdown files in the folder you choose on your PC. Tracking parameters such as `utm_source` are removed from the saved address. If you choose a folder that another service syncs, that service handles the files under its own policy.
 - **Unsaved drafts:** kept only in the browser's memory. They are gone when you quit the browser.
-- **Settings:** the last color you used, the sites you allowed, and whether the PDF viewer is on. Your browser keeps these on your PC.
+- **Settings:** the last color you used, the sites you allowed, whether the PDF viewer is on, and that you agreed to the notice. Your browser keeps these on your PC.
 
 ### Sharing
 
@@ -64,6 +68,10 @@ Changes to this policy are published on this page with a new date. For questions
 - データを渡す相手は、同じ PC の Notyra だけです。開発者にも、ほかのサーバーにも送信しません。
 - アカウント、利用状況の分析、広告、追跡はありません。
 
+### 同意
+
+最初に使うとき、Notyra に渡す情報をサイドパネルで説明します。**同意して始める**を押すまでは、Notyra に何も渡さず、PDF はブラウザー標準のビューアで開きます。
+
 ### 扱うデータと目的
 
 | データ | 扱うとき | 目的 |
@@ -82,7 +90,7 @@ Changes to this policy are published on this page with a new date. For questions
 
 - **メモ:** Notyra が、選んだ PC 内のフォルダーに Markdown ファイルとして保存します。保存するアドレスからは、`utm_source` などの追跡用パラメーターを取り除きます。ほかのサービスが同期しているフォルダーを選んだ場合、ファイルはそのサービスの規約に従って扱われます。
 - **保存していない下書き:** ブラウザーのメモリーだけに置きます。ブラウザーを終了すると消えます。
-- **設定:** 最後に使った色、許可したサイト、PDF ビューアのオン・オフ。ブラウザーが PC 内に保存します。
+- **設定:** 最後に使った色、許可したサイト、PDF ビューアのオン・オフ、説明に同意したこと。ブラウザーが PC 内に保存します。
 
 ### 第三者への提供
 

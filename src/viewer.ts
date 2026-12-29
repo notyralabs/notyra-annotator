@@ -19,6 +19,7 @@ import {
   PDFViewer,
 } from 'pdfjs-dist/web/pdf_viewer.mjs'
 import { startAnnotator } from './annotator'
+import { hasConsent } from './consent'
 import { PdfSurface } from './pdf'
 import { MAX_TITLE, type Page } from './types'
 
@@ -69,6 +70,7 @@ async function identify(pdf: PDFDocumentProxy, original: URL): Promise<Page> {
 }
 
 async function open() {
+  if (!(await hasConsent())) return fallBack()
   const { originalUrl, streamUrl } = await chrome.mimeHandler.getStreamInfo()
   const resource = (path: string) => chrome.runtime.getURL(`pdfjs/${path}`)
   GlobalWorkerOptions.workerSrc = resource('build/pdf.worker.mjs')

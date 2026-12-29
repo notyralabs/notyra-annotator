@@ -255,5 +255,38 @@
         "content": "$1"
       }
     }
+  },
+  "status_noConsent": {
+    "message": "You have not agreed to how data is handled"
+  },
+  "help_noConsent": {
+    "message": "Click the extension’s icon and read the notice in the side panel."
+  },
+  "consent_title": {
+    "message": "Before you start"
+  },
+  "consent_lead": {
+    "message": "To find and save your notes, this extension passes the following to Notyra on this PC:"
+  },
+  "consent_page": {
+    "message": "The address of each page where you click the icon, and of each page you open on sites where you allow automatic display"
+  },
+  "consent_pdf": {
+    "message": "The address and identifier of each PDF opened in this extension’s viewer (only the identifier for PDFs on this PC)"
+  },
+  "consent_note": {
+    "message": "When you save: the page title (the file name for PDFs on this PC), the text you selected with some text around it, and your note"
+  },
+  "consent_promise": {
+    "message": "Nothing is sent to the developer or to any other server. There are no ads or analytics."
+  },
+  "consent_viewer": {
+    "message": "After you agree, PDFs you open will be shown in this extension’s viewer. You can turn this off at any time in the side panel."
+  },
+  "consent_agree": {
+    "message": "Agree and start"
+  },
+  "consent_decline": {
+    "message": "If you do not agree, just close this panel. Nothing will be passed on."
   }
 }

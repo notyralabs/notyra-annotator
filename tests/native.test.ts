@@ -13,11 +13,16 @@ import { MAX_NOTE, MAX_QUOTE } from '../src/types'
 import contract from './contract.json'
 
 const send = vi.fn()
+/** `storage.local` の内容。1 は、今の説明に同意していることを表す */
+let stored: Record<string, unknown> = { consent: 1 }
 
 describe('Notyra との通信', () => {
   beforeEach(() => {
     send.mockReset()
-    vi.stubGlobal('chrome', { runtime: { sendNativeMessage: send } })
+    vi.stubGlobal('chrome', {
+      runtime: { sendNativeMessage: send },
+      storage: { local: { get: async () => stored } },
+    })
   })
   afterEach(() => {
     vi.unstubAllGlobals()
@@ -42,6 +47,22 @@ describe('Notyra との通信', () => {
       op: 'status',
     })
   })
+
+  it.each([{}, { consent: 0 }, { consent: true }])(
+    '今の説明に同意するまでは、何も渡さない: %j',
+    async items => {
+      stored = items
+      try {
+        await expect(getStatus()).rejects.toMatchObject({ code: 'noConsent' })
+        await expect(
+          listAnnotations({ url: 'https://example.com/' })
+        ).rejects.toMatchObject({ code: 'noConsent' })
+      } finally {
+        stored = { consent: 1 }
+      }
+      expect(send).not.toHaveBeenCalled()
+    }
+  )
 
   it.each([
     ['Specified native messaging host not found.', 'notRegistered'],
@@ -98,7 +119,10 @@ describe('メモの読み書き', () => {
 
   beforeEach(() => {
     send.mockReset()
-    vi.stubGlobal('chrome', { runtime: { sendNativeMessage: send } })
+    vi.stubGlobal('chrome', {
+      runtime: { sendNativeMessage: send },
+      storage: { local: { get: async () => stored } },
+    })
   })
   afterEach(() => vi.unstubAllGlobals())
 
@@ -210,6 +234,7 @@ describe('アプリとの取り決め', () => {
       Object.keys(JSON.parse(read(`public/_locales/${language}/messages.json`)))
     expect(keys('ja')).toEqual(keys('en'))
     for (const code of [
+      'noConsent',
       'notRunning',
       'notRegistered',
       'forbidden',

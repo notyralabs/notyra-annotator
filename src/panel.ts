@@ -1,4 +1,5 @@
 import { COLORS, type Color, readColor, writeColor } from './color'
+import { giveConsent, hasConsent, onConsent } from './consent'
 import {
   type Draft,
   type Edit,
@@ -19,7 +20,7 @@ import {
   NotyraError,
   updateAnnotation,
 } from './native'
-import { showCount, sitePattern } from './site'
+import { inject, isPdfUrl, showCount, sitePattern } from './site'
 import {
   type Annotation,
   isRecord,
@@ -708,6 +709,24 @@ async function changePdfToggle() {
 }
 
 // ---------------------------------------------------------------------------
+// データの扱いへの同意
+// ---------------------------------------------------------------------------
+
+/** 説明だけを表示して待つ。別のウィンドウで同意したときも進む */
+async function waitForConsent() {
+  if (await hasConsent()) return
+  document.body.dataset.consent = 'needed'
+  const agreed = new Promise<void>(onConsent)
+  element('agree').addEventListener('click', () => void giveConsent())
+  await agreed
+  delete document.body.dataset.consent
+
+  // アイコンを押したページで、そのまま使い始められるようにする
+  const tab = await chrome.tabs.get(tabId).catch(() => undefined)
+  if (tab?.url && sitePattern(tab.url) && !isPdfUrl(tab.url)) void inject(tabId)
+}
+
+// ---------------------------------------------------------------------------
 // 開始
 // ---------------------------------------------------------------------------
 
@@ -722,11 +741,21 @@ async function start() {
     ['save-drafts', 'saveDrafts'],
     ['auto-label', 'autoDisplay'],
     ['pdf-label', 'pdfViewer'],
+    ['consent-title', 'consent_title'],
+    ['consent-lead', 'consent_lead'],
+    ['consent-page', 'consent_page'],
+    ['consent-pdf', 'consent_pdf'],
+    ['consent-note', 'consent_note'],
+    ['consent-promise', 'consent_promise'],
+    ['consent-viewer', 'consent_viewer'],
+    ['consent-decline', 'consent_decline'],
+    ['agree', 'consent_agree'],
   ])
     element(id).textContent = t(key)
   note.placeholder = t('note')
   note.setAttribute('aria-label', t('note'))
   note.maxLength = MAX_NOTE
+  await waitForConsent()
 
   retry.addEventListener('click', () => void refresh())
   note.addEventListener('input', keepDraft)

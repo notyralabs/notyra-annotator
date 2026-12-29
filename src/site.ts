@@ -1,4 +1,5 @@
-/** サイトごとの自動表示の許可 */
+/** ページで動くスクリプトの挿入と、サイトごとの自動表示の許可 */
+import { hasConsent } from './consent'
 
 /** 権限の要求に使う、サイト全体を表すパターン。Web ページでなければ null */
 export function sitePattern(url: string): string | null {
@@ -10,11 +11,26 @@ export function sitePattern(url: string): string | null {
 }
 
 const SCRIPT_ID = 'auto-display'
-export const CONTENT_SCRIPT = { js: ['content.js'], css: ['content.css'] }
+const CONTENT_SCRIPT = { js: ['content.js'], css: ['content.css'] }
 
-/** 許可されているサイトだけに、自動で動くスクリプトを登録する */
+export const isPdfUrl = (url: string) =>
+  URL.canParse(url) && new URL(url).pathname.toLowerCase().endsWith('.pdf')
+
+/** 開いているページで動かす。アイコンを押したタブか、許可したサイトだけで成功する */
+export async function inject(tabId: number) {
+  const target = { tabId }
+  try {
+    await chrome.scripting.insertCSS({ target, files: CONTENT_SCRIPT.css })
+    await chrome.scripting.executeScript({ target, files: CONTENT_SCRIPT.js })
+  } catch {
+    // ストアなど、拡張機能が動けないページ。サイドパネルに案内が出たままになる
+  }
+}
+
+/** 同意した後に、許可されているサイトだけに、自動で動くスクリプトを登録する */
 export async function syncAutoDisplay(): Promise<void> {
-  const { origins: matches = [] } = await chrome.permissions.getAll()
+  const { origins = [] } = await chrome.permissions.getAll()
+  const matches = (await hasConsent()) ? origins : []
   const registered = await chrome.scripting.getRegisteredContentScripts({
     ids: [SCRIPT_ID],
   })
