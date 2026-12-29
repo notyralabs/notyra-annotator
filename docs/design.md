@@ -21,7 +21,7 @@ PDF ビューア（PDF.js 同梱） ────────┘
 
 拡張機能の ID、接続先の名前、文字数の上限、色、送る要求の例を [tests/contract.json](../tests/contract.json) にまとめている。Notyra 本体にも同じファイル（`src-tauri/src/annotator/contract.json`）があり、それぞれのテストで自分の実装と照合する。**片方を変えるときは、もう片方にも同じ変更を入れる。** 2 つのファイルが同じことは自動では確認されない。
 
-拡張機能の ID は、`public/manifest.json` の `key` で固定している。
+拡張機能の ID は、`public/manifest.json` の `key` で固定している。Chrome ウェブストアの公開鍵なので、手動インストール版とストア版の ID は同じになる。
 
 ## 同意
 

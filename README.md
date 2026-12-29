@@ -26,9 +26,9 @@ Details / 詳細: [PRIVACY.md](PRIVACY.md)
 
 ## Requirements / 動作環境
 
-Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 or later running with browser integration turned on.
+Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 or later running with browser integration turned on.
 
-Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 以降。
+Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 以降。
 
 ## Install / インストール
 

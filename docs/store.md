@@ -9,12 +9,17 @@ Chrome ウェブストアと Microsoft Edge アドオンに出すときの手順
 Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID を確定し、対応する Notyra を公開してから審査に出す。
 
 1. `pnpm run package` で `package/notyra-annotator-<version>.zip` を作る。手動インストール版の ID を固定する `key` は、この ZIP には含まれない。
-2. Chrome のデベロッパーダッシュボードと Edge の Partner Center に、下書きとして ZIP をアップロードする。**まだ審査に出さない。**
-3. 割り当てられた ID を控える。Chrome は「パッケージ」タブの公開鍵も控える。
-4. `public/manifest.json` の `key` を Chrome の公開鍵に置き換える。手動インストール版とストア版の ID が同じになる。
-5. 両方の ID を、Notyra 本体の `ALLOWED_EXTENSION_IDS` と、両リポジトリの `contract.json` に反映する。
-6. 対応する Notyra を公開し、下の「審査担当者向けの手順」のバージョンを書き換える。
-7. ストアの画面の入力を終え、審査に出す。
+2. Chrome のデベロッパーダッシュボードで、ZIP を下書きとしてアップロードする。
+3. 下の ID に対応した Notyra を公開し、「審査担当者向けの手順」のバージョンを書き換える。
+4. ストアの画面の入力を終え、審査に出す。
+5. Edge アドオンの ID が決まったら、Notyra 本体の `ALLOWED_EXTENSION_IDS` に追加して公開する。
+
+| ストア | 拡張機能の ID | 状態 |
+| --- | --- | --- |
+| Chrome ウェブストア | `giefmemidngfoliglekdfaimacebdjii` | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
+| Edge アドオン | 未確定 | 下書きの URL に含まれる `0db8dd43-cd2c-4d9a-8b06-d7e4ca18cb93` は製品の番号で、拡張機能の ID ではない |
+
+Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。Edge アドオンで公開するまでは、これを案内する。
 
 公開後に更新するときは、`public/manifest.json` の `version` を上げてから 1 を行う。
 
