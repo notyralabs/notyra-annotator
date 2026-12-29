@@ -9,18 +9,23 @@ Chrome ウェブストアと Microsoft Edge アドオンに出すときの手順
 Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID を確定し、対応する Notyra を公開してから審査に出す。
 
 1. `pnpm run package` で `package/notyra-annotator-<version>.zip` を作る。手動インストール版の ID を固定する `key` は、この ZIP には含まれない。
-2. Chrome のデベロッパーダッシュボードと Edge の Partner Center に、下書きとして ZIP をアップロードする。**まだ審査に出さない。**
-3. 割り当てられた ID を控える。Chrome は「パッケージ」タブの公開鍵も控える。
-4. `public/manifest.json` の `key` を Chrome の公開鍵に置き換える。手動インストール版とストア版の ID が同じになる。
-5. 両方の ID を、Notyra 本体の `ALLOWED_EXTENSION_IDS` と、両リポジトリの `contract.json` に反映する。
-6. 対応する Notyra を公開し、下の「審査担当者向けの手順」のバージョンを書き換える。
-7. ストアの画面の入力を終え、審査に出す。
+2. Chrome のデベロッパーダッシュボードで、ZIP を下書きとしてアップロードする。
+3. 下の ID に対応した Notyra を公開し、「審査担当者向けの手順」のバージョンを書き換える。
+4. ストアの画面の入力を終え、審査に出す。
+5. Edge アドオンの ID が決まったら、Notyra 本体の `ALLOWED_EXTENSION_IDS` に追加して公開する。
+
+| ストア | 拡張機能の ID | 状態 |
+| --- | --- | --- |
+| Chrome ウェブストア | `giefmemidngfoliglekdfaimacebdjii` | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
+| Edge アドオン | 未確定 | 下書きの URL に含まれる `0db8dd43-cd2c-4d9a-8b06-d7e4ca18cb93` は製品の番号で、拡張機能の ID ではない |
+
+Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。Edge アドオンで公開するまでは、これを案内する。
 
 公開後に更新するときは、`public/manifest.json` の `version` を上げてから 1 を行う。
 
 ## 公開前の確認
 
-- [ ] 拡張機能の画面で、扱うデータを説明して同意を得ている（[Chrome の要件](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements)。ストアの説明文やプライバシーポリシーでは代わりにならない）
+- [ ] 最初に表示される同意の画面の内容が、実際に渡す情報と一致している（[Chrome の要件](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements)。ストアの説明文やプライバシーポリシーでは代わりにならない）
 - [ ] ストア版の ID で、Chrome と Edge の両方から Notyra に接続できる
 - [ ] プライバシーポリシーの URL を、ログインしていないブラウザーで開ける
 - [ ] スクリーンショットに、個人情報や他者の著作物が写っていない
@@ -57,7 +62,7 @@ https://github.com/notyralabs/notyra/releases/latest
 ・メモは普通の Markdown ファイルになり、Notyra で編集や書き出しができる
 
 【PDF について】
-インストールすると、PDF をこの拡張機能のビューアで開きます。サイドパネルでいつでもオフにできます。印刷や、パスワードの必要な PDF には、ブラウザー標準のビューアを使います。
+最初の説明に同意すると、PDF をこの拡張機能のビューアで開きます。サイドパネルでいつでもオフにできます。印刷や、パスワードの必要な PDF には、ブラウザー標準のビューアを使います。
 
 【データの扱い】
 メモを探して保存するために、ページのアドレス、題名、選択した文章、メモを、同じ PC の Notyra に渡します。自動表示を許可したサイトでは、ページを開くたびにアドレスを渡します。
@@ -66,7 +71,8 @@ https://github.com/notyralabs/notyra/releases/latest
 【使い始めるには】
 1. Notyra の「設定 → ブラウザー連携」を有効にし、メモの保存先を選びます。
 2. Web ページでこの拡張機能のアイコンを押します。
-3. 文章を選択し、「メモ」か「ハイライト」を押します。
+3. サイドパネルの説明を読み、「同意して始める」を押します。
+4. 文章を選択し、「メモ」か「ハイライト」を押します。
 
 ソースコード: https://github.com/notyralabs/notyra-annotator
 ```
@@ -89,7 +95,7 @@ WHAT IT DOES
 - Your notes are plain Markdown files that you can edit and export in Notyra
 
 ABOUT PDFS
-Once installed, the extension opens PDFs in its own viewer. You can turn this off at any time in the side panel. Printing and password-protected PDFs use the browser's standard viewer.
+Once you agree to the notice shown on first use, the extension opens PDFs in its own viewer. You can turn this off at any time in the side panel. Printing and password-protected PDFs use the browser's standard viewer.
 
 YOUR DATA
 To find and save your notes, the extension passes the page's address, its title, the text you select and your notes to Notyra on the same PC. On sites where you allow automatic display, it passes the address each time you open a page.
@@ -98,7 +104,8 @@ Nothing is sent to the developer or to any other server. There are no accounts, 
 GETTING STARTED
 1. In Notyra, turn on Settings → Browser integration and choose where notes are saved.
 2. Press the extension's icon on a web page.
-3. Select some text and press Annotate or Highlight.
+3. Read the notice in the side panel and press Agree and start.
+4. Select some text and press Annotate or Highlight.
 
 Source code: https://github.com/notyralabs/notyra-annotator
 ```
@@ -119,7 +126,7 @@ Highlight and annotate text on web pages and PDFs, and save the notes to the Not
 | `scripting` | Injects the bundled script that shows the highlight buttons and draws highlights, on the page where the user pressed the icon and on sites the user allowed. No remote code is injected. |
 | `nativeMessaging` | Notes are saved by the Notyra desktop app on the same PC. Native messaging is the only channel the extension uses to read and save them. |
 | `sidePanel` | Shows the list of notes and the note editor next to the page. |
-| `storage` | Keeps unsaved drafts in memory (storage.session) and remembers the last highlight color (storage.local). |
+| `storage` | Keeps unsaved drafts in memory (storage.session) and remembers the last highlight color and that the user agreed to the data notice (storage.local). |
 | Host permissions（任意） | Optional and never requested at install. When the user presses the icon on a site, the extension asks for that site only, so that existing highlights can be shown automatically on the next visit. The user can decline and still annotate, and can revoke it in the side panel. |
 
 ### Remote code
@@ -156,17 +163,18 @@ Set up Notyra
 3. Open Settings > Browser integration, turn it on, and choose a folder under "Where notes are saved".
 
 Test on a web page
-4. Open any article and press the extension's icon. The side panel opens and shows "Connected to Notyra". The browser may ask to allow this site; you can accept or decline.
-5. Select some text, press "Annotate" above the selection, type a note and save it. The text is highlighted.
-6. In Notyra, open the folder you chose. The note is there as a Markdown file.
-7. If you accepted in step 4, reload the page. The highlight appears without pressing the icon.
+4. Open any article and press the extension's icon. On first use, the side panel explains what data is passed to Notyra. Nothing is passed, and PDFs keep opening in the browser's own viewer, until you press "Agree and start".
+5. Press "Agree and start". The side panel shows "Connected to Notyra".
+6. Select some text, press "Annotate" above the selection, type a note and save it. The text is highlighted.
+7. In Notyra, open the folder you chose. The note is there as a Markdown file.
+8. Press the extension's icon again. The browser asks to allow this site; you can accept or decline. If you accept, reload the page: the highlight appears without pressing the icon.
 
 Test on a PDF
-8. Open any PDF that contains text. It opens in the extension's viewer, declared with "mime_types_handler".
-9. Select some text and add a note in the same way. The viewer can be turned off with the checkbox in the side panel.
+9. After agreeing in step 5, open any PDF that contains text. It opens in the extension's viewer, declared with "mime_types_handler".
+10. Select some text and add a note in the same way. The viewer can be turned off with the checkbox in the side panel.
 
 Without Notyra
-10. Quit Notyra and try to save a note. The side panel says that Notyra is not running and keeps the note as a draft.
+11. Quit Notyra and try to save a note. The side panel says that Notyra is not running and keeps the note as a draft.
 
 The extension makes no network requests of its own. It communicates only with Notyra on the same PC through native messaging.
 ```

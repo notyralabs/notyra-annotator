@@ -191,27 +191,34 @@ describe('自動表示の許可', () => {
   })
 
   it.each([
-    [[], [], 'none'],
-    [[], [{}], 'unregisterContentScripts'],
-    [['https://a.example/*'], [], 'registerContentScripts'],
-    [['https://a.example/*'], [{}], 'updateContentScripts'],
-  ])('許可 %j、登録 %j のとき %s', async (origins, registered, expected) => {
-    const scripting = {
-      getRegisteredContentScripts: vi.fn(async () => registered),
-      registerContentScripts: vi.fn(),
-      unregisterContentScripts: vi.fn(),
-      updateContentScripts: vi.fn(),
+    [1, [], [], 'none'],
+    [1, [], [{}], 'unregisterContentScripts'],
+    [1, ['https://a.example/*'], [], 'registerContentScripts'],
+    [1, ['https://a.example/*'], [{}], 'updateContentScripts'],
+    // 同意していなければ、許可したサイトでも動かさない
+    [0, ['https://a.example/*'], [], 'none'],
+    [0, ['https://a.example/*'], [{}], 'unregisterContentScripts'],
+  ])(
+    '同意 %j、許可 %j、登録 %j のとき %s',
+    async (consent, origins, registered, expected) => {
+      const scripting = {
+        getRegisteredContentScripts: vi.fn(async () => registered),
+        registerContentScripts: vi.fn(),
+        unregisterContentScripts: vi.fn(),
+        updateContentScripts: vi.fn(),
+      }
+      vi.stubGlobal('chrome', {
+        permissions: { getAll: async () => ({ origins }) },
+        storage: { local: { get: async () => ({ consent }) } },
+        scripting,
+      })
+      await syncAutoDisplay()
+      for (const [name, call] of Object.entries(scripting).slice(1))
+        expect(call).toHaveBeenCalledTimes(name === expected ? 1 : 0)
+      if (consent && origins.length > 0)
+        expect(
+          scripting[expected as 'registerContentScripts'].mock.calls[0][0]
+        ).toEqual([expect.objectContaining({ matches: origins })])
     }
-    vi.stubGlobal('chrome', {
-      permissions: { getAll: async () => ({ origins }) },
-      scripting,
-    })
-    await syncAutoDisplay()
-    for (const [name, call] of Object.entries(scripting).slice(1))
-      expect(call).toHaveBeenCalledTimes(name === expected ? 1 : 0)
-    if (origins.length > 0)
-      expect(
-        scripting[expected as 'registerContentScripts'].mock.calls[0][0]
-      ).toEqual([expect.objectContaining({ matches: origins })])
-  })
+  )
 })

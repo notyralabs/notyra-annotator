@@ -1,6 +1,13 @@
+import { ifConsented, onConsent } from './consent'
 import { type Draft, releaseDrafts, writeDraft } from './drafts'
 import { createAnnotation, listAnnotations, NotyraError } from './native'
-import { CONTENT_SCRIPT, showCount, sitePattern, syncAutoDisplay } from './site'
+import {
+  inject,
+  isPdfUrl,
+  showCount,
+  sitePattern,
+  syncAutoDisplay,
+} from './site'
 import {
   type Anchor,
   type HighlightResult,
@@ -12,15 +19,12 @@ import {
 
 /**
  * 許可を断ったサイト。続けて尋ねないために覚えておく。
- * クリックの処理の中で同期的に読む必要があり、`chrome.storage` は使えないので、
- * この Service Worker が止まると忘れる。
+ * 保存はしないので、この Service Worker が止まると忘れ、もう一度尋ねる。
  */
 const declined = new Set<string>()
 
-/** PDF ビューアを開いているタブ。`declined` と同じ理由で、ここに覚えておく */
+/** PDF ビューアを開いているタブ。クリックの処理の中で、待たずに読む */
 const pdfTabs = new Set<number>()
-const isPdfUrl = (url: string) =>
-  URL.canParse(url) && new URL(url).pathname.toLowerCase().endsWith('.pdf')
 
 // アイコンを押したタブだけでサイドパネルを開くため、自動では開かせない
 void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false })
@@ -33,8 +37,11 @@ chrome.action.onClicked.addListener(tab => {
   if (url === undefined || pdfTabs.has(tabId) || isPdfUrl(url)) return
   const pattern = sitePattern(url)
   if (!pattern) return
-  void inject(tabId)
-  void askAutoDisplay(pattern)
+  // 同意するまでは、サイドパネルの説明だけを表示する
+  ifConsented(() => {
+    void inject(tabId)
+    void askAutoDisplay(pattern)
+  })
 })
 
 /** クリックへの応答とみなされるのは、`await` を挟む前の呼び出しだけ */
@@ -45,16 +52,6 @@ function openPanel(tabId: number) {
     enabled: true,
   })
   void chrome.sidePanel.open({ tabId })
-}
-
-async function inject(tabId: number) {
-  const target = { tabId }
-  try {
-    await chrome.scripting.insertCSS({ target, files: CONTENT_SCRIPT.css })
-    await chrome.scripting.executeScript({ target, files: CONTENT_SCRIPT.js })
-  } catch {
-    // ストアなど、拡張機能が動けないページ。サイドパネルに案内が出たままになる
-  }
 }
 
 /** 許可済みなら、ブラウザーは何も表示しない */
@@ -74,6 +71,7 @@ chrome.permissions.onAdded.addListener(sync)
 chrome.permissions.onRemoved.addListener(sync)
 chrome.runtime.onInstalled.addListener(sync)
 chrome.runtime.onStartup.addListener(sync)
+onConsent(sync)
 
 chrome.tabs.onRemoved.addListener(tabId => void releaseDrafts(tabId))
 

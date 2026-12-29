@@ -11,14 +11,14 @@ Web ページと PDF にハイライトやメモを付け、[Notyra](https://git
 ## Privacy / プライバシー
 
 - The extension talks only to Notyra on the same PC, through the browser's Native Messaging. It makes no network requests of its own. The extension's security policy blocks them, and every build checks that its own code cannot make any.
-- It runs only on pages where you press its icon and on sites you allow. PDFs open in its bundled viewer, which you can turn off in the side panel.
+- It runs only on pages where you press its icon and on sites you allow. It explains what it passes to Notyra and does nothing until you agree. After that, PDFs open in its bundled viewer, which you can turn off in the side panel.
 - For PDFs on your PC, only the file name and the PDF's identifier are passed to Notyra, never the path.
 - Unsaved drafts stay in memory and are gone when the browser closes.
 
 ---
 
 - 通信する相手は、同じ PC の Notyra だけです（ブラウザーの Native Messaging を使用）。拡張機能自身はネットワークに接続しません。拡張機能の CSP で遮断し、接続できるコードが混ざっていないかをビルドのたびに検査します。
-- 動くのは、アイコンを押したページと、許可したサイトだけです。PDF は同梱のビューアで開きます。サイドパネルでオフにできます。
+- 動くのは、アイコンを押したページと、許可したサイトだけです。最初に、Notyra に渡す情報を説明し、同意するまでは何も渡しません。同意した後は、PDF を同梱のビューアで開きます。サイドパネルでオフにできます。
 - PC 内の PDF では、ファイル名と PDF の識別子だけを Notyra に渡し、パスは渡しません。
 - 保存していない下書きはメモリーにだけ置き、ブラウザーを終了すると消えます。
 
@@ -26,16 +26,16 @@ Details / 詳細: [PRIVACY.md](PRIVACY.md)
 
 ## Requirements / 動作環境
 
-Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 or later running with browser integration turned on.
+Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 or later running with browser integration turned on.
 
-Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 以降。
+Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 以降。
 
 ## Install / インストール
 
 1. Build the extension (see below). / 下の手順でビルドします。
 2. In Notyra, open **Settings → Browser integration**, turn it on and choose where notes are saved. / Notyra の**設定 → ブラウザー連携**を有効にし、保存先を選びます。
 3. Open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`. / `chrome://extensions` か `edge://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」で `dist` を選びます。
-4. Press the extension's icon on a web page, then select some text. / Web ページで拡張機能のアイコンを押し、文章を選択します。
+4. Press the extension's icon on a web page, press **Agree and start** in the side panel, then select some text. / Web ページで拡張機能のアイコンを押し、サイドパネルで「同意して始める」を押してから、文章を選択します。
 
 After rebuilding, reload the extension on that page and press the icon again. / ビルドし直したときは、拡張機能を再読み込みし、もう一度アイコンを押します。
 

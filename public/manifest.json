@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "default_locale": "en",
   "minimum_chrome_version": "151",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxsJumsoxuurOkMMT+Hu0so3aaZP5zAx8Bk8LQSR8EkMhol3o4aec1o3IhRiNyRg+AGox5wihI7E0nSC0TA2UW6kK5WgjDWCTnQJBh+77srUzevS+HcY5Kgw3vp/PGXNKTdIJ33Bpe1M91GfPJl7YOKPgDiRQff8Y/ShCCzmwbKGXqsMBponhEcU21P0TCdVvSf+I4iZP9RyEpL1CVT1+zwObnTu7lJTmJXcqj//mPJtKKEU1dbqjoxoOBCGPMDgTLKO0vx3b/xgBJxYYv4/r+2FG2N08VL1Hi2ZkePJaWjNPphq3a6vTmpuXQxBm9V/Wm+t2YwxDpYIhTnYw/lmnhQIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA16sq9t4TMaBv7WkDRF+RW/P8GKsvcpyk6OpBgvnA9sIC2uerEgDPKFxnYZPgv1R8vGqWZe2zii2s2qnfoyfV+b9WpbyQQXgjMeLSIs57rVfFMemcJ94+NlxoNchz4kDLgvu/YDDvN9TIe7MdxYxVDQ99xUzU8psPMglNW5UoEF2Bhqv6Tqciap05Tj4tioS1DLYUBXraPDdVM/i6M0c37cAq8Aegdpb2h1qW9rflzImrYoekK48L8AxmDZkOG6tSbHLZVIseth+T3A9sh4M7r35PGPrLh7huNe52XlIF9ne+TlukKg2CKE1JmYsGt6KX3MDPykcFm8J+TTxEpkkDkwIDAQAB",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",

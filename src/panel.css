@@ -75,6 +75,29 @@ textarea {
   border-radius: 6px;
 }
 
+/* 同意するまでは、説明だけを表示する */
+body:not([data-consent]) > #consent,
+body[data-consent] > :not(#consent) {
+  display: none;
+}
+
+#consent > h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+#consent > ul {
+  gap: 4px;
+  padding-left: 20px;
+  margin: 0;
+  list-style: disc;
+}
+
+#consent-decline {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* 接続できている間は、一番下に小さく表示する */
 #notice {
   order: 1;

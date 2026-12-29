@@ -6,6 +6,7 @@
  */
 
 import { type Color, isColor } from './color'
+import { hasConsent } from './consent'
 import {
   type Annotation,
   isRecord,
@@ -20,6 +21,8 @@ const HOST_NAME = 'net.y_shin.notyra.annotator'
 const PROTOCOL_VERSION = 1
 
 export type ErrorCode =
+  /** データの扱いの説明に同意していない */
+  | 'noConsent'
   /** Notyra が起動していないか、ブラウザー連携が無効 */
   | 'notRunning'
   /** ブラウザー連携が一度も有効にされていない（ブラウザーに未登録） */
@@ -78,6 +81,7 @@ async function request(
   op: string,
   params?: object
 ): Promise<Record<string, unknown>> {
+  if (!(await hasConsent())) throw new NotyraError('noConsent')
   nextId += 1
   const id = nextId
   let response: unknown
