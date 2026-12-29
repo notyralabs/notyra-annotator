@@ -4,9 +4,9 @@ A Chrome / Edge extension that lets you highlight and annotate web pages and PDF
 
 Web ページと PDF にハイライトやメモを付け、[Notyra](https://github.com/notyralabs/notyra) に Markdown で保存する Chrome / Edge 拡張機能です。
 
-> In development. It is not on the extension stores yet, and it needs a Notyra version with **Settings → Browser integration**, which has not been released yet.
+> In development. It is not on the extension stores yet, so you need to build it and load it yourself.
 >
-> 開発中です。ストアでは未公開で、対応する Notyra（**設定 → ブラウザー連携**のある版）もまだリリースしていません。
+> 開発中です。ストアでは未公開のため、自分でビルドして読み込む必要があります。
 
 ## Privacy / プライバシー
 
@@ -22,11 +22,13 @@ Web ページと PDF にハイライトやメモを付け、[Notyra](https://git
 - PC 内の PDF では、ファイル名と PDF の識別子だけを Notyra に渡し、パスは渡しません。
 - 保存していない下書きはメモリーにだけ置き、ブラウザーを終了すると消えます。
 
+Details / 詳細: [PRIVACY.md](PRIVACY.md)
+
 ## Requirements / 動作環境
 
-Windows, Chrome or Edge 151 or later, and Notyra running with browser integration turned on.
+Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 or later running with browser integration turned on.
 
-Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している Notyra。
+Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.1.0 以降。
 
 ## Install / インストール
 
@@ -48,6 +50,10 @@ pnpm lint
 pnpm typecheck
 pnpm test
 ```
+
+`pnpm run package` builds the extension and makes the ZIP for the extension stores in `package/`. See [docs/store.md](docs/store.md) (Japanese) for how to submit it.
+
+`pnpm run package` は、ビルドしてストア提出用の ZIP を `package/` に作ります。提出の手順は [docs/store.md](docs/store.md) にあります。
 
 `tests/contract.json` is the agreement with the Notyra app, which keeps an identical copy and tests against it. Change both together. See [docs/design.md](docs/design.md) (Japanese) for the design.
 

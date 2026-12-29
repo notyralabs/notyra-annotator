@@ -12,6 +12,7 @@
   "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build": "vite build && vite build --mode content",
+    "package": "pnpm build && node scripts/pack.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "lint": "biome check",
     "lint:fix": "biome check --write",
