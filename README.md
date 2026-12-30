@@ -4,9 +4,7 @@ A Chrome / Edge extension that lets you highlight and annotate web pages and PDF
 
 Web ページと PDF にハイライトやメモを付け、[Notyra](https://github.com/notyralabs/notyra) に Markdown で保存する Chrome / Edge 拡張機能です。
 
-> In development. It is not on the extension stores yet, so you need to build it and load it yourself.
->
-> 開発中です。ストアでは未公開のため、自分でビルドして読み込む必要があります。
+**[Chrome Web Store](https://chromewebstore.google.com/detail/notyra-annotator/giefmemidngfoliglekdfaimacebdjii)** · **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bcmdeeflhonooodhlcamfldinokahhej)**
 
 ## Privacy / プライバシー
 
@@ -26,18 +24,15 @@ Details / 詳細: [PRIVACY.md](PRIVACY.md)
 
 ## Requirements / 動作環境
 
-Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 or later running with browser integration turned on.
+Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.2 or later running with browser integration turned on.
 
-Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.0 以降。
+Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.2 以降。
 
 ## Install / インストール
 
-1. Build the extension (see below). / 下の手順でビルドします。
+1. Add the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/notyra-annotator/giefmemidngfoliglekdfaimacebdjii) or [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bcmdeeflhonooodhlcamfldinokahhej). / [Chrome ウェブストア](https://chromewebstore.google.com/detail/notyra-annotator/giefmemidngfoliglekdfaimacebdjii)か [Microsoft Edge アドオン](https://microsoftedge.microsoft.com/addons/detail/bcmdeeflhonooodhlcamfldinokahhej)から追加します。
 2. In Notyra, open **Settings → Browser integration**, turn it on and choose where notes are saved. / Notyra の**設定 → ブラウザー連携**を有効にし、保存先を選びます。
-3. Open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`. / `chrome://extensions` か `edge://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」で `dist` を選びます。
-4. Press the extension's icon on a web page, press **Agree and start** in the side panel, then select some text. / Web ページで拡張機能のアイコンを押し、サイドパネルで「同意して始める」を押してから、文章を選択します。
-
-After rebuilding, reload the extension on that page and press the icon again. / ビルドし直したときは、拡張機能を再読み込みし、もう一度アイコンを押します。
+3. Press the extension's icon on a web page, press **Agree and start** in the side panel, then select some text. / Web ページで拡張機能のアイコンを押し、サイドパネルで「同意して始める」を押してから、文章を選択します。
 
 ## Develop / 開発
 
@@ -50,6 +45,10 @@ pnpm lint
 pnpm typecheck
 pnpm test
 ```
+
+To try your build, open `chrome://extensions` or `edge://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`. It has the same ID as the Chrome Web Store version, so remove that one first. After rebuilding, reload the extension there and press its icon again.
+
+ビルドしたものを試すには、`chrome://extensions` か `edge://extensions` でデベロッパーモードを有効にし、「パッケージ化されていない拡張機能を読み込む」で `dist` を選びます。Chrome ウェブストア版と同じ ID なので、先にストア版を削除してください。ビルドし直したときは、拡張機能を再読み込みし、もう一度アイコンを押します。
 
 `pnpm run package` builds the extension and makes the ZIP for the extension stores in `package/`. See [docs/store.md](docs/store.md) (Japanese) for how to submit it.
 

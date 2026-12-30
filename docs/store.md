@@ -14,10 +14,10 @@ Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID
 
 | ストア | 拡張機能の ID | 対応する Notyra | 備考 |
 | --- | --- | --- | --- |
-| Chrome ウェブストア | `giefmemidngfoliglekdfaimacebdjii` | 4.2.0 以降 | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
-| Edge アドオン | `bcmdeeflhonooodhlcamfldinokahhej` | 4.2.2 以降 | Partner Center の「CRX ID」。URL に含まれる Product ID とは違う |
+| [Chrome ウェブストア](https://chromewebstore.google.com/detail/notyra-annotator/giefmemidngfoliglekdfaimacebdjii) | `giefmemidngfoliglekdfaimacebdjii` | 4.2.0 以降 | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
+| [Edge アドオン](https://microsoftedge.microsoft.com/addons/detail/bcmdeeflhonooodhlcamfldinokahhej) | `bcmdeeflhonooodhlcamfldinokahhej` | 4.2.2 以降 | Partner Center の「CRX ID」。ストアのページの URL にも使う。Partner Center の管理画面の URL に含まれる「Product ID」は別のもので、どちらにも使えない |
 
-Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。
+両方のストアで公開している。Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。
 
 公開後に更新するときは、`public/manifest.json` の `version` を上げてから 1 を行う。
 
