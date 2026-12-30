@@ -9,17 +9,15 @@ Chrome ウェブストアと Microsoft Edge アドオンに出すときの手順
 Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID を確定し、対応する Notyra を公開してから審査に出す。
 
 1. `pnpm run package` で `package/notyra-annotator-<version>.zip` を作る。手動インストール版の ID を固定する `key` は、この ZIP には含まれない。
-2. Chrome のデベロッパーダッシュボードで、ZIP を下書きとしてアップロードする。
-3. 下の ID に対応した Notyra（4.2.0 以降）を公開する。
-4. ストアの画面の入力を終え、審査に出す。
-5. Edge アドオンの ID が決まったら、Notyra 本体の `ALLOWED_EXTENSION_IDS` に追加して公開する。
+2. Chrome のデベロッパーダッシュボードと Edge の Partner Center に、同じ ZIP をアップロードする。
+3. ストアの画面の入力を終え、審査に出す。
 
-| ストア | 拡張機能の ID | 状態 |
-| --- | --- | --- |
-| Chrome ウェブストア | `giefmemidngfoliglekdfaimacebdjii` | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
-| Edge アドオン | 未確定 | 下書きの URL に含まれる `0db8dd43-cd2c-4d9a-8b06-d7e4ca18cb93` は製品の番号で、拡張機能の ID ではない |
+| ストア | 拡張機能の ID | 対応する Notyra | 備考 |
+| --- | --- | --- | --- |
+| Chrome ウェブストア | `giefmemidngfoliglekdfaimacebdjii` | 4.2.0 以降 | `public/manifest.json` の `key` に、このストアの公開鍵を設定済み |
+| Edge アドオン | `bcmdeeflhonooodhlcamfldinokahhej` | 4.2.2 以降 | Partner Center の「CRX ID」。URL に含まれる Product ID とは違う |
 
-Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。Edge アドオンで公開するまでは、これを案内する。
+Edge にも Chrome ウェブストアの拡張機能をインストールでき、ID は変わらない。
 
 公開後に更新するときは、`public/manifest.json` の `version` を上げてから 1 を行う。
 
@@ -152,13 +150,13 @@ PC 内だけで処理するデータも申告の対象になる（[FAQ の 3](ht
 
 ## 審査担当者向けの手順
 
-Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。4.2.0 は、ストア版の ID に対応した最初の Notyra。
+Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。Edge の欄は、Store listings の画面で「Publish」を押した後の「Submit your extension」の画面にある。4.2.2 は、両方のストア版の ID に対応した最初の Notyra。
 
 ```text
-This extension saves notes to Notyra, a free and open-source desktop app for Windows. Please test on Windows with Notyra 4.2.0 or later. No account is needed.
+This extension saves notes to Notyra, a free and open-source desktop app for Windows. Please test on Windows with Notyra 4.2.2 or later. No account is needed.
 
 Set up Notyra
-1. Download Notyra_4.2.0_x64-setup.exe from https://github.com/notyralabs/notyra/releases and install it.
+1. Download Notyra_4.2.2_x64-setup.exe from https://github.com/notyralabs/notyra/releases and install it.
 2. Start Notyra and choose any folder when asked for a root folder.
 3. Open Settings > Browser integration, turn it on, and choose a folder under "Where notes are saved".
 
@@ -182,7 +180,7 @@ The extension makes no network requests of its own. It communicates only with No
 文字数の制限で入らないときは、次の短い版（500 文字以内）を使う。
 
 ```text
-Needs Windows and Notyra 4.2.0+ (free, no account): https://github.com/notyralabs/notyra/releases
+Needs Windows and Notyra 4.2.2+ (free, no account): https://github.com/notyralabs/notyra/releases
 1. Start Notyra and choose any folder. Turn on Settings > Browser integration and choose a folder for notes.
 2. Open an article, press the extension's icon, then "Agree and start".
 3. Select text, press "Annotate", type a note and save. A Markdown file appears in that folder.
