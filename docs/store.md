@@ -48,7 +48,7 @@ Notyra は、許可した ID の拡張機能だけを受け付ける。先に ID
 Web ページと PDF にハイライトやメモを付け、この PC の Notyra に Markdown で保存します。
 
 【必要なもの】
-Windows と、無料の Markdown エディター Notyra が必要です。拡張機能だけではメモを保存できません。
+無料の Markdown エディター Notyra（Windows / macOS / Linux）が必要です。拡張機能だけではメモを保存できません。macOS と Linux では、Notyra 4.3.0 以降を使ってください。Linux の Snap 版と Flatpak 版のブラウザーには対応していません。
 https://github.com/notyralabs/notyra/releases/latest
 
 【できること】
@@ -81,7 +81,7 @@ https://github.com/notyralabs/notyra/releases/latest
 Highlight and annotate web pages and PDFs, and save your notes as Markdown to Notyra on this PC.
 
 WHAT YOU NEED
-Windows and Notyra, a free Markdown editor. The extension cannot save notes by itself.
+Notyra, a free Markdown editor for Windows, macOS and Linux. The extension cannot save notes by itself. On macOS and Linux, use Notyra 4.3.0 or later. On Linux, the Snap and Flatpak versions of browsers are not supported.
 https://github.com/notyralabs/notyra/releases/latest
 
 WHAT IT DOES
@@ -150,13 +150,13 @@ PC 内だけで処理するデータも申告の対象になる（[FAQ の 3](ht
 
 ## 審査担当者向けの手順
 
-Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。Edge の欄は、Store listings の画面で「Publish」を押した後の「Submit your extension」の画面にある。4.2.2 は、両方のストア版の ID に対応した最初の Notyra。
+Chrome は「テスト手順」、Edge は「Notes for certification」に入力する。Edge の欄は、Store listings の画面で「Publish」を押した後の「Submit your extension」の画面にある。4.2.2 は、両方のストア版の ID に対応した最初の Notyra。macOS と Linux には 4.3.0 から対応した。手順は、動作を多く確認している Windows で書いている。
 
 ```text
-This extension saves notes to Notyra, a free and open-source desktop app for Windows. Please test on Windows with Notyra 4.2.2 or later. No account is needed.
+This extension saves notes to Notyra, a free and open-source desktop app for Windows, macOS and Linux. The steps below use Windows and Notyra 4.2.2 or later. No account is needed.
 
 Set up Notyra
-1. Download Notyra_4.2.2_x64-setup.exe from https://github.com/notyralabs/notyra/releases and install it.
+1. Download the file ending in _x64-setup.exe from https://github.com/notyralabs/notyra/releases/latest and install it.
 2. Start Notyra and choose any folder when asked for a root folder.
 3. Open Settings > Browser integration, turn it on, and choose a folder under "Where notes are saved".
 
@@ -180,7 +180,7 @@ The extension makes no network requests of its own. It communicates only with No
 文字数の制限で入らないときは、次の短い版（500 文字以内）を使う。
 
 ```text
-Needs Windows and Notyra 4.2.2+ (free, no account): https://github.com/notyralabs/notyra/releases
+Needs Notyra (free, no account). On Windows, install the _x64-setup.exe file: https://github.com/notyralabs/notyra/releases/latest
 1. Start Notyra and choose any folder. Turn on Settings > Browser integration and choose a folder for notes.
 2. Open an article, press the extension's icon, then "Agree and start".
 3. Select text, press "Annotate", type a note and save. A Markdown file appears in that folder.
