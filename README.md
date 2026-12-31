@@ -24,9 +24,15 @@ Details / 詳細: [PRIVACY.md](PRIVACY.md)
 
 ## Requirements / 動作環境
 
-Windows, Chrome or Edge 151 or later, and [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.2 or later running with browser integration turned on.
+- Windows, macOS or Linux
+- Chrome or Edge 151 or later. On Linux, the Snap and Flatpak versions are not supported.
+- [Notyra](https://github.com/notyralabs/notyra/releases/latest) running with browser integration turned on: 4.2.2 or later on Windows, 4.3.0 or later on macOS and Linux
 
-Windows、Chrome または Edge 151 以降、ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest) 4.2.2 以降。
+---
+
+- Windows、macOS、Linux のいずれか
+- Chrome または Edge 151 以降（Linux の Snap 版と Flatpak 版には対応していません）
+- ブラウザー連携を有効にして起動している [Notyra](https://github.com/notyralabs/notyra/releases/latest)（Windows では 4.2.2 以降、macOS と Linux では 4.3.0 以降）
 
 ## Install / インストール
 
