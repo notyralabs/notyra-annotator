@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/notyralabs/notyra-annotator.git"
   },
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "build": "vite build && vite build --mode content",
     "package": "pnpm build && node scripts/pack.mjs",
